@@ -1,0 +1,77 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+.venv/
+venv/
+env/
+
+# ─── Environment ─────────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+
+# ─── Secrets & Keys ──────────────────────────────────────────────────────────
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# ─── ML Models ───────────────────────────────────────────────────────────────
+ml_models/*.pkl
+!ml_models/train.py
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── Node / Frontend ─────────────────────────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+.npm/
+
+# ─── Docker ───────────────────────────────────────────────────────────────────
+.dockerignore.bak
+
+# ─── IDEs ─────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ─── Alembic ──────────────────────────────────────────────────────────────────
+# Keep versions directory tracked, ignore __pycache__
+backend/alembic/versions/__pycache__/
+
+# ─── Coverage / Testing ───────────────────────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+
+# ─── Database (contains credentials) ─────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ─── Large binary assets (videos/images — too large for git) ──────────────────
+images/
+frontend/public/*.mp4
+frontend/public/*.webm
+
+# ─── Temp debug / fix scripts ─────────────────────────────────────────────────
+backend/check_users.py
+backend/fix_creds.py

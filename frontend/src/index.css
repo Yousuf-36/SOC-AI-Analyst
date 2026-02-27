@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ──────────────────────────────────────────────────────── */
+:root {
+  --bg-base: #07070d;
+  --bg-surface: #0b0b13;
+  --bg-raised: #101019;
+  --bg-overlay: #13131e;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-faint: rgba(255, 255, 255, 0.04);
+
+  --sev-critical: #dc2626;
+  --sev-high: #ea580c;
+  --sev-medium: #ca8a04;
+  --sev-low: #16a34a;
+
+  --accent: #6d28d9;
+  --accent-dim: rgba(109, 40, 217, 0.15);
+
+  --text-primary: #e2e2ef;
+  --text-secondary: #8b8ba7;
+  --text-muted: #4a4a6a;
+
+  --sidebar-width: 224px;
+  --insight-width: 280px;
+}
+
+/* ── Base reset ─────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Scanline overlay ───────────────────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.025) 3px,
+      rgba(0, 0, 0, 0.025) 4px);
+  z-index: 9998;
+}
+
+/* ── Scrollbars ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ── Selection ──────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(109, 40, 217, 0.3);
+  color: #fff;
+}
+
+/* ── Focus ──────────────────────────────────────────────────────────────── */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.55);
+}
+
+/* ── Mono font ──────────────────────────────────────────────────────────── */
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ── Severity left-border utility ───────────────────────────────────────── */
+.sev-border-critical {
+  border-left: 2px solid var(--sev-critical);
+}
+
+.sev-border-high {
+  border-left: 2px solid var(--sev-high);
+}
+
+.sev-border-medium {
+  border-left: 2px solid var(--sev-medium);
+}
+
+.sev-border-low {
+  border-left: 2px solid var(--sev-low);
+}
+
+.sev-border-unknown {
+  border-left: 2px solid var(--text-muted);
+}
+
+/* ── Tactical panel ─────────────────────────────────────────────────────── */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.panel-raised {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-faint);
+  border-radius: 6px;
+}
+
+/* ── Counter animation ──────────────────────────────────────────────────── */
+@keyframes count-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.count-in {
+  animation: count-in 0.25s ease-out both;
+}
+
+/* ── Pulse dot ──────────────────────────────────────────────────────────── */
+@keyframes status-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5);
+  }
+
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0);
+  }
+}
+
+.pulse-critical {
+  animation: status-pulse 1.8s ease-in-out infinite;
+}
+
+/* ── Table hover ────────────────────────────────────────────────────────── */
+.tbl-row {
+  transition: background 120ms ease;
+  border-left: 2px solid transparent;
+}
+
+.tbl-row:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+/* ── Typography scale ───────────────────────────────────────────────────── */
+.label-xs {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.label-sm {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.value-lg {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.value-xl {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+/* ── No-gradient accent line ────────────────────────────────────────────── */
+.accent-line {
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+}
+
+/* ── Insight panel slide-in ─────────────────────────────────────────────── */
+.insight-panel {
+  width: var(--insight-width);
+  min-width: var(--insight-width);
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* ── Role-layout animations ─────────────────────────────────────────────── */
+
+/* Amber pulse for analyst elements */
+@keyframes analyst-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+}
+
+/* Horizontal ticker scroll */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Generic spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Card hover lift (applied via JS/Framer or can use CSS) */
+.card-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+}
